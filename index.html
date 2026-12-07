@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Guía BLS</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --secondary:#6e6e73; --tertiary:#86868b;
+  --separator:rgba(0,0,0,.08); --blue:#0071e3; --blue-hover:#0077ed; --fill:#e8e8ed; --example:#f5f5f7;
+  --top-bg:rgba(251,251,253,.82);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#000000; --card:#1c1c1e; --text:#f5f5f7; --secondary:#aeaeb2; --tertiary:#8e8e93; --separator:rgba(255,255,255,.12); --fill:#2c2c2e; --example:#2c2c2e; --top-bg:rgba(28,28,30,.82); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+.topbar{position:sticky;top:0;z-index:30;background:var(--top-bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--separator)}
+.topbar-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 16px;min-height:56px}
+.back-btn{display:none;align-items:center;gap:2px;border:0;background:transparent;color:var(--blue);font-size:17px;padding:10px 8px 10px 0;min-height:48px}
+.back-btn.visible{display:flex}
+.top-title{font-weight:600;font-size:17px;letter-spacing:-.01em;flex:1;text-align:center}
+.top-spacer{width:70px;flex:none}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 56px}
+@media(min-width:700px){.wrap{padding:40px 24px 72px}}
+.hero{text-align:center;padding:12px 8px 28px}
+.hero h1{font-size:40px;line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:0 0 12px}
+@media(min-width:700px){.hero h1{font-size:48px}}
+.hero p{font-size:19px;line-height:1.45;color:var(--secondary);margin:0 auto;max-width:560px;font-weight:400}
+.portal-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;background:var(--card);border:1px solid var(--separator);padding:10px 16px;border-radius:980px;font-size:15px;font-weight:500;color:var(--text)}
+.portal-link span{color:var(--blue)}
+.search-wrap{margin:8px 0 28px}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:12px;padding:0 12px}
+.search-box svg{color:var(--tertiary);flex:none}
+.search-box input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font-size:17px;padding:12px 0;min-height:48px;min-width:0}
+.search-box input::placeholder{color:var(--tertiary)}
+.search-clear{display:none;border:0;background:var(--tertiary);color:#fff;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;flex:none;padding:0}
+.search-clear.visible{display:flex}
+.group-label{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--tertiary);margin:28px 16px 8px}
+.group{background:var(--card);border-radius:16px;overflow:hidden}
+.menu-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--separator);padding:16px 16px;min-height:64px}
+.menu-item:last-child{border-bottom:0}
+.menu-item:active{background:var(--fill)}
+.mi-icon{width:36px;height:36px;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.mi-icon.gray{background:#8e8e93}.mi-icon.green{background:#30d158}.mi-icon.orange{background:#ff9500}.mi-icon.indigo{background:#5e5ce6}
+.mi-text{flex:1;min-width:0}
+.mi-title{font-size:17px;font-weight:500;line-height:1.3}
+.mi-sub{font-size:14px;color:var(--secondary);line-height:1.35;margin-top:1px}
+.chev{color:var(--tertiary);flex:none}
+.view{display:none}.view.active{display:block}
+.intro{font-size:17px;color:var(--secondary);line-height:1.55;margin:4px 4px 20px}
+.intro b{color:var(--text)}
+.answer-card{background:var(--card);border-radius:20px;padding:24px 20px}
+@media(min-width:700px){.answer-card{padding:32px}}
+.answer-card h2{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;font-weight:700}
+.answer-body{font-size:17px;line-height:1.6;color:var(--text)}
+.answer-body p{margin:0 0 14px}
+.answer-body ul{margin:0 0 14px;padding-left:20px}
+.answer-body li{margin-bottom:8px}
+.example{background:var(--example);border-radius:12px;padding:14px 16px;margin:12px 0 16px;font-size:16px}
+.example-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tertiary);margin-bottom:6px}
+.field{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--separator)}
+.field:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.field-name{font-weight:600;font-size:17px}
+.field-name .req{color:#d70015}
+.field-desc{color:var(--secondary);font-size:16px;margin-top:2px}
+.step{display:flex;gap:14px;margin-bottom:16px}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:none;margin-top:2px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:600;min-height:56px;margin-top:16px;text-decoration:none}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:active{background:var(--blue-hover)}
+.btn-secondary{background:var(--fill);color:var(--text)}
+.note{font-size:15px;color:var(--secondary);line-height:1.5;margin-top:16px}
+.empty{background:var(--card);border-radius:16px;padding:28px 20px;text-align:center;color:var(--secondary)}
+.empty strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.footer{ text-align:center;color:var(--tertiary);font-size:13px;line-height:1.5;padding:32px 16px 0;max-width:520px;margin:0 auto}
+mark{background:#ffe58a;color:#1d1d1f;border-radius:3px;padding:0 2px}
+@media(prefers-color-scheme:dark){mark{background:#ffd60a;color:#000}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="back-btn" id="backBtn" aria-label="Atrás">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> Atrás
+    </button>
+    <div class="top-title" id="topTitle">Guía BLS</div>
+    <div class="top-spacer" id="topSpacer"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <h1>Guía BLS</h1>
+      <p>Cómo usar la nueva plataforma del centro de visados. Registro, formulario del solicitante y reserva de cita, paso a paso y con ejemplos.</p>
+      <a class="portal-link" href="https://appointment.spainvisa-cuba.com" target="_blank" rel="noopener">appointment.spainvisa-cuba.com <span>↗</span></a>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar en la guía" autocomplete="off" aria-label="Buscar en la guía">
+        <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+
+    <div id="searchResults"></div>
+
+    <div id="homeMenu">
+      <div class="group-label">Empezar</div>
+      <div class="group" id="mainMenuList"></div>
+
+      <div class="group-label">Ayuda rápida</div>
+      <div class="group">
+        <button class="menu-item" data-open-answer="cap_regla">
+          <span class="mi-icon orange"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h2M11 10h2M15 10h2M7 14h10"/></svg></span>
+          <span class="mi-text"><span class="mi-title">La regla del CAPTCHA</span><div class="mi-sub">Contraseña primero, CAPTCHA después</div></span>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="menu-item" data-open-answer="form_ready">
+          <span class="mi-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <span class="mi-text"><span class="mi-title">«Ready To Book Appointment»</span><div class="mi-sub">Qué significa cuando el formulario está listo</div></span>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="footer">Todos los nombres, correos y números de esta guía son ejemplos inventados. Haz siempre el trámite con tu propia cuenta en la plataforma oficial.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-section">
+    <p class="intro" id="sectionIntro"></p>
+    <div class="group" id="sectionButtons"></div>
+    <button class="btn btn-secondary" id="sectionBackBtn">Volver</button>
+  </section>
+
+  <section class="view" id="view-answer">
+    <article class="answer-card">
+      <h2 id="answerTitle"></h2>
+      <div class="answer-body" id="answerBody"></div>
+    </article>
+    <button class="btn btn-secondary" id="answerBackBtn">Volver</button>
+  </section>
+</main>
+
+<script>
+var SECTIONS = {
+  registro: {
+    title: "Registro en la plataforma",
+    intro: "El registro se hace una sola vez en <b>appointment.spainvisa-cuba.com</b>. Ten el pasaporte delante: los datos tienen que coincidir letra por letra.",
+    buttons: [
+      ["¿Te toca registrarte?", "reg_quien"],
+      ["Cómo registrarse, paso a paso", "reg_pasos"],
+      ["Los datos del pasaporte", "reg_pasaporte"],
+      ["La contraseña y el código OTP", "reg_clave"]
+    ]
+  },
+  formulario: {
+    title: "Formulario del solicitante",
+    intro: "Después de registrarte, completa el formulario del solicitante. Está en inglés, dividido en apartados. El asterisco <b>*</b> marca lo obligatorio.",
+    buttons: [
+      ["Cómo abrirlo y rellenarlo", "form_rellenar"],
+      ["1 · Datos personales y pasaporte", "SECTION:form_a"],
+      ["2 · Dirección y empleo", "SECTION:form_b"],
+      ["3 · Viaje y huellas", "SECTION:form_c"],
+      ["4 · Quién invita y familiar UE", "SECTION:form_d"],
+      ["«Ready To Book Appointment»", "form_ready"],
+      ["El aviso del pasaporte bloqueado", "form_aviso"]
+    ]
+  },
+  form_a: {
+    title: "1 · Datos personales y pasaporte",
+    intro: "Toca un campo para ver qué pide, qué opciones tiene y un ejemplo inventado.",
+    buttons: [
+      ["Nombre y apellidos", "fa_nombre"],
+      ["Fecha y lugar de nacimiento", "fa_nacimiento"],
+      ["Nacionalidad", "fa_nacionalidad"],
+      ["Sexo y estado civil", "fa_sexo_civil"],
+      ["Si es menor: datos del tutor", "fa_menor"],
+      ["Datos del pasaporte", "fa_pasaporte"],
+      ["Tipo de pasaporte", "fa_tipo_pasaporte"]
+    ]
+  },
+  form_b: {
+    title: "2 · Dirección y empleo",
+    intro: "Tu dirección en Cuba, tu contacto y tu situación laboral o de estudios.",
+    buttons: [
+      ["Dirección y contacto", "fb_direccion"],
+      ["Códigos postales de Cuba", "fb_codigos"],
+      ["Residencia en otro país", "fb_otro_pais"],
+      ["Datos de la empresa o escuela", "fb_empleo"],
+      ["Tu profesión · Occupation", "fb_ocupacion"]
+    ]
+  },
+  form_c: {
+    title: "3 · Viaje y huellas",
+    intro: "Motivo del viaje, destino, fechas previstas y si ya te tomaron las huellas.",
+    buttons: [
+      ["Motivo del viaje", "fc_motivo"],
+      ["Destino, entradas y duración", "fc_destino"],
+      ["Fechas del viaje", "fc_fechas"],
+      ["Visado Schengen anterior", "fc_schengen"],
+      ["Huellas dactilares", "fc_huellas"],
+      ["Permiso del destino final", "fc_destino_final"]
+    ]
+  },
+  form_d: {
+    title: "4 · Quién invita y familiar UE",
+    intro: "Quién te invita o dónde te alojas, quién paga y, si aplica, los datos de tu familiar ciudadano de la UE.",
+    buttons: [
+      ["Quién te invita: el tipo", "fd_invita_tipo"],
+      ["Datos de quien te invita", "fd_invita_datos"],
+      ["Quién paga el viaje", "fd_paga"],
+      ["Familiar ciudadano UE / EEE / Suiza", "fd_familiar"]
+    ]
+  },
+  captcha: {
+    title: "El CAPTCHA",
+    intro: "El CAPTCHA aparece al entrar y antes de buscar cita. Es donde más intentos se pierden: lee esto antes de tocarlo.",
+    buttons: [
+      ["La regla de oro", "cap_regla"],
+      ["Intentos fallidos y bloqueo", "cap_intentos"],
+      ["Escribir sin tildes", "cap_tildes"],
+      ["Dónde aparece el CAPTCHA", "cap_donde"]
+    ]
+  },
+  cita: {
+    title: "Buscar y reservar cita",
+    intro: "Con el formulario en «Ready To Book Appointment» ya puedes buscar cita. Las plazas salen poco y se agotan en minutos.",
+    buttons: [
+      ["Cómo buscar la cita, paso a paso", "cita_buscar"],
+      ["Cuándo salen las citas", "cita_horarios"],
+      ["Quién reserva la cita", "cita_reservar"],
+      ["Si la sesión caduca o da error", "cita_error"]
+    ]
+  }
+};
+
+function field(name, req, desc, example){
+  var h = '<div class="field"><div class="field-name">'+name+(req?' <span class="req">*</span>':'')+'</div>';
+  if(desc) h += '<div class="field-desc">'+desc+'</div>';
+  if(example) h += '<div class="example"><div class="example-label">Ejemplo inventado</div>'+example+'</div>';
+  return h+'</div>';
+}
+function steps(items){
+  var h=''; for(var i=0;i<items.length;i++){ h+='<div class="step"><div class="step-num">'+(i+1)+'</div><div>'+items[i]+'</div></div>'; } return h;
+}
+
+var ANSWERS = {
+  reg_quien: { title:"¿Te toca registrarte?", body:
+    "<p><b>Sí</b>, si es tu primera vez en la nueva plataforma y todavía no tienes cuenta.</p>"+
+    "<p><b>No</b>, si ya creaste tu cuenta en appointment.spainvisa-cuba.com: entra con tu correo y tu contraseña.</p>"+
+    "<p>Cada solicitante usa <b>su propia cuenta</b>, con su propio pasaporte y su propio correo. No uses la cuenta de otra persona.</p>"+
+    "<p>El centro de visados recibe y gestiona las solicitudes en la plataforma. La decisión sobre el visado corresponde al Consulado.</p>"
+  },
+  reg_pasos: { title:"Cómo registrarse, paso a paso", body:
+    "<p>Antes de entrar, ten a mano —con el pasaporte delante, no de memoria—:</p><ul><li>Nombres y apellidos y fecha de nacimiento</li><li>Tipo de pasaporte (normalmente ordinario) y país: Cuba</li><li>Número de pasaporte, fecha de emisión y de vencimiento, lugar de emisión</li><li>Número de móvil y un correo al que tengas acceso real</li></ul>"+
+    steps([
+      "Entra en <b>appointment.spainvisa-cuba.com</b> y elige crear cuenta.",
+      "Escribe tus datos tal como están en el pasaporte. En este primer paso <b>todavía no te pide contraseña ni CAPTCHA</b>.",
+      "Te llega un <b>código OTP</b> al correo para verificar que el correo es tuyo. Escríbelo en la plataforma. Ese código <b>no es la contraseña</b>.",
+      "La plataforma te envía por correo una <b>contraseña temporal</b>. Entra con ella.",
+      "En ese primer inicio, cambia la contraseña temporal por una tuya (letras, números y un símbolo) y acepta la protección de datos."
+    ])+
+    "<p>Guarda tu contraseña en un lugar seguro. Sin ella no podrás entrar a buscar cita.</p>"
+  },
+  reg_pasaporte: { title:"Los datos del pasaporte", body:
+    "<p>Es lo más importante del registro:</p><ul><li>Casi todos los campos del registro son obligatorios.</li><li>Los datos que mandan son los del pasaporte: <b>número, nombres y fecha de nacimiento</b>.</li><li>Una vez registrado, <b>el número de pasaporte no se puede cambiar</b> en esa cuenta.</li><li>Si los datos no coinciden con el pasaporte, el centro puede rechazar tu cita.</li></ul>"+
+    "<p>Revisa letra por letra y número por número antes de confirmar. Escríbelo sin tildes ni ñ, igual que aparece impreso en el pasaporte.</p>"+
+    '<div class="example"><div class="example-label">Ejemplo inventado</div>Nombre en el pasaporte: MARIA PEREZ GONZALEZ<br>En la plataforma: Maria Perez Gonzalez</div>'
+  },
+  reg_clave: { title:"La contraseña y el código OTP", body:
+    "<p>Son dos cosas distintas y no se deben confundir:</p><ul><li><b>El OTP</b> es un código de un solo uso que llega al correo para verificar que el correo es tuyo. No sirve para entrar después.</li><li><b>La contraseña</b> es la clave con la que entras cada vez que vas a buscar cita.</li></ul>"+
+    steps([
+      "Te registras con los datos del pasaporte (todavía sin contraseña).",
+      "Llega el correo con el código OTP y lo escribes en la plataforma.",
+      "La plataforma genera una <b>contraseña temporal</b> y te la manda por correo.",
+      "Entras con esa contraseña temporal.",
+      "La cambias por una tuya: letras, números y <b>un símbolo obligatorio</b>."
+    ])+
+    '<div class="example"><div class="example-label">Ejemplo inventado · Así se ve el correo</div>Asunto: «Your password for Spain Visa»<br>«Dear applicant, your temporary password is: Temporal123. Please log in and change your password.»<br><span style="color:var(--secondary)">El texto exacto puede variar.</span></div>'+
+    "<p><b>Errores frecuentes:</b></p><ul><li>El navegador a veces rellena otro correo guardado: antes de pulsar Verify, comprueba que sea el tuyo.</li><li>Si escribes mal la contraseña, la plataforma dice «Invalid login credentials» y gasta 1 de 5 intentos.</li><li>Escribe la contraseña <b>antes</b> de resolver el CAPTCHA.</li><li>Nunca compartas tu contraseña. Si la olvidas, usa «recuperar contraseña» en la propia plataforma.</li></ul>"
+  },
+  form_rellenar: { title:"Cómo abrirlo y rellenarlo", body:
+    steps([
+      "Entra con tu cuenta.",
+      "En el menú principal ve a <b>Manage Appointments → Manage Applicants</b>.",
+      "Pulsa el botón de edición (el lápiz) junto a tu nombre de solicitante.",
+      "Rellena solo los campos obligatorios (los marcados con <b>*</b>) y los opcionales que te apliquen."
+    ])+
+    "<p>Todo igual que en el pasaporte, letra por letra, <b>sin tildes ni ñ</b>. Los desplegables con buscador funcionan escribiendo las primeras letras y eligiendo de la lista.</p>"+
+    "<p>Cerrar con <b>Close</b> no guarda cambios. Guarda con el botón de guardar de la plataforma antes de salir.</p>"+
+    "<p>El formulario tiene 14 apartados. En esta guía están agrupados en 4 partes para leerlos mejor: datos personales, dirección y empleo, viaje y huellas, y quién invita.</p>"
+  },
+  fa_nombre: { title:"Nombre y apellidos", body:
+    field("First Name (Given Name)", true, "Tu nombre.", "María → escribe <b>Maria</b>")+
+    field("Surname (Family Name)", true, "Tu primer apellido.", "Pérez → escribe <b>Perez</b>")+
+    field("Surname At Birth", true, "Tu apellido de nacimiento. Si nunca cambió, es el mismo primer apellido.", "Perez")+
+    field("Last Name", false, "Tu segundo apellido. Opcional.", "González → escribe <b>Gonzalez</b>")+
+    "<p class='note'>Todo igual que en el pasaporte, sin tildes ni ñ.</p>"
+  },
+  fa_nacimiento: { title:"Fecha y lugar de nacimiento", body:
+    field("Date of Birth", true, "Tu fecha de nacimiento. Se elige en el calendario de la plataforma.", "15 de mayo de 2000")+
+    field("Place Of Birth", true, "La ciudad donde naciste.", "Camagüey → escribe <b>Camaguey</b>")+
+    field("Country Of Birth", true, "El país donde naciste. Desplegable con buscador: escribe y elige.", "Cuba")
+  },
+  fa_nacionalidad: { title:"Nacionalidad", body:
+    field("Current Nationality", true, "Tu nacionalidad actual. Desplegable con buscador.", "Cuba")+
+    field("Nationality At Birth", false, "Tu nacionalidad al nacer, solo si es distinta de la actual. Opcional.", "Cuba")
+  },
+  fa_sexo_civil: { title:"Sexo y estado civil", body:
+    field("Gender", true, "Opciones: Male (hombre) · Female (mujer) · Other (otro).", "")+
+    field("Marital Status", true, "Opciones: Single (soltero/a) · Married (casado/a) · Divorced (divorciado/a) · Separated (separado/a) · Widow(er) (viudo/a) · Other (otro).", "")
+  },
+  fa_menor: { title:"Si es menor: datos del tutor", body:
+    "<p>Si el solicitante es menor de edad, marca la opción 2: <i>«In the case of minors, details of parental authority / legal guardian»</i>. Se abre una sección con 5 campos obligatorios, con los datos de <b>una sola persona</b>: quien ejerce la patria potestad o la tutela (padre, madre o tutor).</p>"+
+    field("Surname (Family Name)", true, "Primer apellido del tutor.", "Fernández → <b>Fernandez</b>")+
+    field("First Name (Given Name)", true, "Nombre del tutor.", "Jorge")+
+    field("Last Name", true, "Segundo apellido del tutor.", "López → <b>Lopez</b>")+
+    field("Nationality", true, "Nacionalidad del tutor. Desplegable con buscador.", "Cuba")+
+    field("Address", true, "Dirección del tutor.", "Calle 8, n.º 45, Camaguey")+
+    "<p class='note'>No pide la fecha de nacimiento del tutor, ni su teléfono, ni el parentesco: solo esos 5 datos. Al desmarcar la casilla, la sección desaparece.</p>"
+  },
+  fa_pasaporte: { title:"Datos del pasaporte", body:
+    field("National Identity Number", false, "Tu número de carné de identidad. Opcional.", "")+
+    field("Passport No", true, "El número de tu pasaporte, tal cual está impreso.", "X123456 (formato de ejemplo)")+
+    field("Issue Date", true, "La fecha en que te emitieron el pasaporte. Se elige en el calendario.", "")+
+    field("Issue Place", true, "El lugar donde te lo emitieron.", "La Habana")+
+    field("Issue Country", true, "El país que lo emitió. Desplegable con buscador.", "Republic of Cuba")
+  },
+  fa_tipo_pasaporte: { title:"Tipo de pasaporte", body:
+    field("Passport Type", true, "El tipo de documento de viaje. Para la mayoría es el primero.", "")+
+    "<ul><li><b>Ordinary Passport</b> — pasaporte ordinario, el normal</li><li>Service Passport — de servicio</li><li>Official Passport — oficial</li><li>Diplomatic Passport — diplomático</li><li>Collective Passport — colectivo, para grupos</li><li>Special passport — especial</li><li>Passport of foreigners — de extranjeros</li><li>National laissez-passer — salvoconducto nacional</li><li>UN laissez-passer — salvoconducto de la ONU</li><li>Government official on duty — funcionario en servicio oficial</li><li>Seaman book — libreta marítima</li><li>Refugee Travel Document (Geneva Convention) — documento de viaje para refugiados</li><li>D. Viaje Apatridas C. New York — documento para apátridas</li><li>Protection passport — pasaporte de protección</li></ul>"
+  },
+  fb_direccion: { title:"Dirección y contacto", body:
+    field("Home Address Line1", true, "Tu dirección en Cuba, primera línea.", "Calle 10, n.º 123, entre 5 y 7")+
+    field("Home Address Line2", false, "Segunda línea, si la necesitas. Opcional.", "Reparto Vista Alegre")+
+    field("Country", true, "País de tu dirección. Desplegable con buscador.", "Cuba")+
+    field("State", true, "La provincia.", "Camagüey → <b>Camaguey</b>")+
+    field("City", true, "La ciudad o municipio.", "Camaguey")+
+    field("Zip Code", true, "El código postal.", "70100")+
+    field("Contact Number", true, "Tu número de teléfono, con el código de país.", "+53 55555555")+
+    field("Email Address", true, "Tu correo. Tiene que ser uno al que tengas acceso: ahí llegan los avisos.", "ejemplo@correo.cu (inventado)")+
+    field("Fax No Text", false, "Fax. Opcional: casi nadie lo tiene, déjalo en blanco.", "")
+  },
+  fb_codigos: { title:"Códigos postales de Cuba", body:
+    "<p>El campo Zip Code pide el código postal de tu zona. Estos son algunos de los más usados, como referencia general:</p>"+
+    "<ul><li>La Habana Centro — 10400</li><li>Cerro, La Habana — 10600</li><li>Habana del Este — 10900</li><li>Boyeros — 19230</li><li>Arroyo Naranjo — 19300</li><li>Santiago de Cuba — 90100</li><li>Holguín — 80100</li><li>Camagüey — 70100</li><li>Las Tunas — 75100</li><li>Bayamo, Granma — 85100</li><li>Guantánamo — 95100</li><li>Pinar del Río — 20100</li><li>Matanzas — 40100</li><li>Cárdenas — 42110</li><li>Varadero — 42200</li></ul>"+
+    "<p class='note'>Confirma tu código postal exacto antes de usarlo: varía por reparto y municipio.</p>"
+  },
+  fb_otro_pais: { title:"Residencia en otro país", body:
+    "<p>Solo si vives en un país distinto al de tu nacionalidad: marca la casilla <i>«Residence in a country other than the country of current nationality»</i> y aparecen 2 campos obligatorios.</p>"+
+    field("Permit Number", true, "El número de tu permiso de residencia en ese país.", "")+
+    field("Permit Valid Untill", true, "Hasta cuándo vale ese permiso. Así aparece escrito en la plataforma, con doble «l».", "")+
+    "<p class='note'>Si vives en el país de tu nacionalidad, no marques nada. Al desmarcarla, los campos desaparecen.</p>"
+  },
+  fb_empleo: { title:"Datos de la empresa o escuela", body:
+    field("Employer Name", true, "El nombre de la empresa donde trabajas.", "Empresa de ejemplo S.A.")+
+    field("Employer Address", true, "La dirección de esa empresa.", "")+
+    field("Employer Telephone", true, "El teléfono de esa empresa.", "")+
+    "<p>La propia plataforma aclara: <i>datos del empleador; para los estudiantes, datos del centro educativo</i>. Si eres estudiante —o el solicitante es menor y estudia— aquí van los datos de la escuela: su nombre, su dirección y su teléfono si lo conoces. Y en Occupation elige STUDENT.</p>"+
+    "<p class='note'>Si no trabajas, mira el campo Occupation: la opción es UNEMPLOYED.</p>"
+  },
+  fb_ocupacion: { title:"Tu profesión · Occupation", body:
+    field("Occupation", true, "Tu profesión. Desplegable con buscador, con unas 60 opciones en inglés.", "")+
+    "<ul><li>UNEMPLOYED — sin empleo</li><li>STUDENT — estudiante</li><li>EMPLOYEE — empleado</li><li>SELF EMPLOYED — trabajador por cuenta propia</li><li>ENGINEER — ingeniero</li><li>TEACHER — maestro</li><li>FARMER — campesino</li><li>RETIRED — jubilado</li><li>PENSIONER — pensionista</li><li>HOUSEWIFE — ama de casa</li><li>ARTIST — artista</li><li>LAWYER — abogado</li><li>MANAGER — gerente</li><li>POLICE — policía</li><li>SOLDIER — militar</li><li>PROFESSOR — profesor</li><li>RESEARCHER — investigador</li><li>SCIENTIST — científico</li><li>TECHNICIAN — técnico</li><li>TRADER — comerciante</li><li>TRANSLATOR — traductor</li><li>WRITER — escritor</li><li>WORKER — obrero</li><li>OTHER — otra, si no aparece la tuya</li></ul>"+
+    "<p class='note'>Si no trabajas, elige UNEMPLOYED. Con esa opción el formulario puede quedar en «Ready To Book Appointment».</p>"
+  },
+  fc_motivo: { title:"Motivo del viaje", body:
+    field("Purpose Of Journey", true, "El motivo del viaje. Elige el que corresponda a tu solicitud.", "")+
+    "<ul><li>Visiting family — visita a familiares</li><li>Tourism — turismo</li><li>Business — negocios</li><li>Study — estudios</li><li>Medical reasons — motivos médicos</li><li>Cultural reasons — motivos culturales</li><li>Official visit — visita oficial</li><li>Sports — deporte</li><li>Transit — tránsito</li><li>Airport transit — tránsito aeroportuario</li><li>Seamen Visa — visado para marinos</li><li>Others — otros motivos</li></ul>"+
+    "<p class='note'>En esta lista no hay una opción llamada «residencia». Si tu trámite es de larga duración, confirma cuál elegir antes de marcarla.</p>"
+  },
+  fc_destino: { title:"Destino, entradas y duración", body:
+    field("Member State Destination", true, "El país Schengen al que viajas. Desplegable con los 26 Estados.", "Spain")+
+    field("Member State Second Destination", false, "Un segundo país Schengen, solo si vas a más de uno. Opcional.", "")+
+    field("Member State First Entry", true, "El país por el que entras primero al espacio Schengen. Los mismos 26.", "Spain")+
+    field("Intended Stay Duration", true, "Cuántos días piensas quedarte. Solo el número, sin texto.", "30")+
+    field("Number Of Entries Requested", true, "Opciones: Single Entry (una entrada) · Two Entries (dos entradas) · Multiple Entries (múltiples entradas).", "")
+  },
+  fc_fechas: { title:"Fechas del viaje", body:
+    "<p>Este apartado pide la <b>fecha prevista de llegada</b> y la <b>fecha prevista de salida</b> del viaje.</p>"+
+    "<p>Normalmente se toman del viaje que tienes previsto: la fecha en la que planeas llegar y la fecha en la que planeas salir. El número de días entre ambas debe coincidir con lo que pongas en Intended Stay Duration.</p>"+
+    '<div class="example"><div class="example-label">Ejemplo inventado</div>Llegada prevista: 10 de agosto de 2027<br>Salida prevista: 8 de septiembre de 2027<br>Duración: 30 días</div>'
+  },
+  fc_schengen: { title:"Visado Schengen anterior", body:
+    "<p>Si ya tuviste un visado Schengen, marca la casilla <i>«Previous Schengen Visa Details»</i> y aparecen 4 campos obligatorios:</p>"+
+    field("Previous Visa Number", true, "El número de ese visado anterior.", "")+
+    field("Previous Visa Valid From", true, "Desde cuándo valía.", "")+
+    field("Previous Visa Valid To", true, "Hasta cuándo valía.", "")+
+    field("Previous Visa Issued Country", true, "El país que lo emitió. Desplegable con buscador.", "")+
+    "<p class='note'>Si nunca tuviste visado Schengen, no marques nada. Al desmarcarla, los campos desaparecen.</p>"
+  },
+  fc_huellas: { title:"Huellas dactilares", body:
+    "<p>Elige una de las 3 opciones, según tu caso:</p><ul>"+
+    "<li><b>«Fingerprints taken in last 59 months for Schengen visa applications»</b> — te tomaron las huellas en los últimos 59 meses para un visado Schengen.</li>"+
+    "<li><b>«For legal reasons (under 12 years old)»</b> — el solicitante es menor de 12 años.</li>"+
+    "<li><b>«No reason for exemption»</b> — nunca te tomaron las huellas. Es la opción que corresponde en ese caso.</li></ul>"
+  },
+  fc_destino_final: { title:"Permiso del destino final", body:
+    "<p>Todo opcional. Solo se rellena si tu destino final es un tercer país que exige un permiso de entrada.</p>"+
+    field("Final Destination Issued By Country", false, "El país que emitió ese permiso.", "")+
+    field("Final Destination Valid From Date", false, "Desde cuándo vale.", "")+
+    field("Final Destination Valid To Date", false, "Hasta cuándo vale.", "")
+  },
+  fd_invita_tipo: { title:"Quién te invita: el tipo", body:
+    "<p>Primero elige una de las 3 opciones:</p><ul>"+
+    "<li><b>Inviting company / organization</b> — te invita una empresa u organización.</li>"+
+    "<li><b>Hotel(s) or Temporary accommodation</b> — te alojas en un hotel o alojamiento temporal.</li>"+
+    "<li><b>Inviting person(s)</b> — te invita una persona, por ejemplo un familiar.</li></ul>"
+  },
+  fd_invita_datos: { title:"Datos de quien te invita", body:
+    "<p>Después de elegir el tipo, rellena sus datos. Todos son obligatorios salvo el fax.</p>"+
+    field("Name", true, "Su nombre.", "Luis")+
+    field("Surname", true, "Su primer apellido.", "García → <b>Garcia</b>")+
+    field("Address", true, "Su dirección.", "Calle de Alcalá 10, Madrid")+
+    field("City", true, "Su ciudad.", "Madrid")+
+    field("Zip Code", true, "Su código postal.", "28001")+
+    field("Address (segunda línea)", true, "La plataforma repite la etiqueta «Address *» dos veces: es la segunda línea de la dirección.", "")+
+    field("Contact Number", true, "Su teléfono.", "+34 600 000 000 (inventado)")+
+    field("Email", true, "Su correo.", "ejemplo@correo.es (inventado)")+
+    field("Fax No Text", false, "Fax. Opcional: déjalo en blanco.", "")+
+    "<p class='note'>La persona que invita no se crea como solicitante aparte: sus datos van solo en esta sección del formulario.</p>"
+  },
+  fd_paga: { title:"Quién paga el viaje", body:
+    field("Cost Covered By", true, "Quién paga. Opciones: «By a Sponsor (Host, Company, Organisation)» — lo paga un patrocinador: el anfitrión, una empresa o una organización · «By the Applicant himself / herself» — lo pagas tú mismo.", "")+
+    field("Means Of Support", true, "Cómo se cubren los gastos. Opciones: Cash (efectivo) · Credit card (tarjeta de crédito) · Accommodation provided (alojamiento proporcionado) · All expenses covered (todos los gastos cubiertos) · Pre-paid accommodation (alojamiento prepagado) · Pre-paid transport (transporte prepagado) · Traveller cheques (cheques de viaje) · Others (otros medios).", "")
+  },
+  fd_familiar: { title:"Familiar ciudadano UE / EEE / Suiza", body:
+    "<p>Sección opcional. Solo se rellena si tienes un familiar ciudadano de la Unión Europea, del Espacio Económico Europeo o de Suiza.</p>"+
+    "<p><b>13 · Datos personales del familiar:</b></p>"+
+    field("Surname", false, "Sus apellidos.", "García López → <b>Garcia Lopez</b>")+
+    field("First Name (Given Name)", false, "Su nombre.", "Luis")+
+    field("Date of Birth", false, "Su fecha de nacimiento.", "")+
+    field("Nationality", false, "Su nacionalidad. Desplegable con buscador.", "Spain")+
+    field("Document Number", false, "Su número de documento.", "")+
+    "<p><b>14 · Parentesco — Relationship:</b> Child (hijo/a) · Dependent Ascendant (ascendiente a cargo) · Grandchild (nieto/a) · Spouse (cónyuge).</p>"
+  },
+  form_ready: { title:"«Ready To Book Appointment»", body:
+    "<p>Cuando el formulario está completo, la plataforma muestra <b>«Ready To Book Appointment»</b>: ya puedes buscar cita.</p>"+
+    "<p>Si en cambio dice <b>«Form Filling In-Progress»</b>, falta algún campo obligatorio. Vuelve a abrir el formulario y repasa los apartados hasta completar lo que esté marcado.</p>"
+  },
+  form_aviso: { title:"El aviso del pasaporte bloqueado", body:
+    "<p>Al abrir el formulario, la plataforma muestra este aviso: <i>«You cannot change passport number of primary applicant»</i>.</p>"+
+    "<p><b>No es un error tuyo.</b> Aparece desde la primera vez que abres el formulario: el número de pasaporte viene bloqueado desde el registro y no se puede cambiar.</p>"+
+    "<p>No intentes cambiarlo: sigue con el resto del formulario con normalidad.</p>"
+  },
+  cap_regla: { title:"La regla de oro del CAPTCHA", body:
+    "<p><b>Escribe la contraseña antes de resolver el CAPTCHA.</b></p>"+
+    "<p>Si envías el CAPTCHA con la contraseña vacía, la plataforma lo cuenta como un intento fallido y puedes quemar un intento de los 5 que tienes.</p>"+
+    steps(["Escribe la contraseña.","Resuelve el CAPTCHA.","Pulsa enviar."])+
+    "<p>Ese orden vale siempre: al entrar y antes de buscar cita.</p>"
+  },
+  cap_intentos: { title:"Intentos fallidos y bloqueo", body:
+    "<ul><li>La plataforma bloquea el acceso después de <b>5 intentos fallidos seguidos</b>. Lo avisa así: <i>«Your access will be locked after 5 consecutive wrong attempts»</i>.</li>"+
+    "<li>Si fallas una vez, <b>para</b>: revisa que el correo sea el tuyo, que la contraseña esté bien escrita y que no haya tildes.</li>"+
+    "<li>Si te bloquea, <b>espera 24 horas</b> y después usa <b>recuperar contraseña</b> para poner una nueva. No reintentes con la misma.</li></ul>"+
+    "<p>Cada intento cuenta: más vale ir despacio que quedarse bloqueado.</p>"
+  },
+  cap_tildes: { title:"Escribir sin tildes", body:
+    "<p>La plataforma <b>quita las tildes y las diéresis</b> de los nombres. Escríbelos ya sin tilde para que todo coincida con el registro.</p>"+
+    '<div class="example"><div class="example-label">Ejemplo inventado</div>María → <b>Maria</b><br>González → <b>Gonzalez</b><br>Camagüey → <b>Camaguey</b></div>'+
+    "<p>Si lo escribes con tilde, la plataforma lo cambia sola, pero es más seguro escribirlo sin tilde desde el principio.</p>"
+  },
+  cap_donde: { title:"Dónde aparece el CAPTCHA", body:
+    "<p>El CAPTCHA aparece en dos momentos:</p><ul><li>Al <b>entrar</b> en tu cuenta.</li><li>Antes de pulsar <b>«Book New Appointment»</b> para buscar cita.</li></ul>"+
+    "<p>Es una rejilla con un número y varias casillas para marcar. Aparece aunque acabes de entrar: la plataforma lo pide otra vez antes de buscar cita.</p>"+
+    "<p>En los dos casos vale la misma regla: <b>primero la contraseña, luego el CAPTCHA</b>.</p>"
+  },
+  cita_buscar: { title:"Cómo buscar la cita, paso a paso", body:
+    steps([
+      "Entra con tu cuenta: contraseña primero, CAPTCHA después.",
+      "Pulsa <b>«Book New Appointment»</b>.",
+      "La plataforma te pide <b>otro CAPTCHA</b> antes de mostrar la selección.",
+      "Elige centro, tipo de visado, categoría, tipo de cita y modalidad. <i>Ejemplo inventado de una selección:</i> La Habana · National Visa · NATIONAL VISAS - RFE · Normal · Individual.",
+      "Pulsa enviar y lee el resultado."
+    ])+
+    "<p>Si dice <i>«Currently, no slots are available for the selected category. Kindly try again after sometime. Thank you for your patience»</i>, en ese momento no hay citas para esa categoría: vuelve a revisar más tarde.</p>"+
+    "<p>Si hay fechas libres, sale un <b>calendario</b>: elige tu fecha, luego la hora disponible y confirma. Revisa bien la fecha y la hora antes de confirmar.</p>"
+  },
+  cita_horarios: { title:"Cuándo salen las citas", body:
+    "<p>No hay una hora fija: las plazas salen a <b>horas variadas</b> —mediodía, tarde, noche y madrugada— y <b>se agotan en pocos minutos</b>.</p>"+
+    "<p>Por eso conviene revisar la plataforma con frecuencia, con el formulario ya en «Ready To Book Appointment» y la contraseña a mano, para no perder tiempo cuando aparezca una plaza.</p>"
+  },
+  cita_reservar: { title:"Quién reserva la cita", body:
+    "<p>La cita la reservas <b>tú mismo, con tu propia cuenta</b>. Nadie puede reservarla por ti desde otra cuenta.</p>"+
+    "<p>La reserva en la plataforma es <b>gratuita</b>. Desconfía de quien te cobre por «conseguirte» la cita.</p>"+
+    "<p>Si viajan varias personas de la familia, <b>cada solicitante necesita su propia cita</b> a su nombre, con su propia cuenta y su propio formulario.</p>"
+  },
+  cita_error: { title:"Si la sesión caduca o da error", body:
+    "<p>Si a mitad de la búsqueda la plataforma dice <i>«La sesión del usuario ha caducado»</i> o muestra un error:</p>"+
+    steps(["Entra de nuevo <b>una sola vez</b>.","Repite la búsqueda desde «Book New Appointment»."])+
+    "<p>Si la sesión se vuelve a cerrar, para y espera un rato antes de intentarlo otra vez. No entres en bucle: cada entrada consume intentos de CAPTCHA.</p>"+
+    "<p>Si cambias de red o de ventana del navegador a mitad del proceso, la plataforma puede cerrar la sesión: termina la búsqueda en la misma conexión en la que entraste.</p>"
+  }
+};
+
+var MENU = [
+  {id:"registro", icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>', cls:"", title:"Registro en la plataforma", sub:"Crear tu cuenta con los datos del pasaporte"},
+  {id:"formulario", icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>', cls:"indigo", title:"Formulario del solicitante", sub:"Cada campo explicado, con ejemplos"},
+  {id:"captcha", icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h2M11 10h2M15 10h2M7 14h10"/></svg>', cls:"orange", title:"El CAPTCHA", sub:"La regla de la contraseña y los 5 intentos"},
+  {id:"cita", icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>', cls:"green", title:"Buscar y reservar cita", sub:"Book New Appointment, calendario y confirmación"}
+];
+
+var views = { home: document.getElementById('view-home'), section: document.getElementById('view-section'), answer: document.getElementById('view-answer') };
+var backBtn = document.getElementById('backBtn'), topTitle = document.getElementById('topTitle'), topSpacer = document.getElementById('topSpacer');
+var stack = [{view:'home'}];
+var currentSection = null;
+
+function show(name){
+  Object.keys(views).forEach(function(k){ views[k].classList.toggle('active', k===name); });
+  var isHome = name==='home';
+  backBtn.classList.toggle('visible', !isHome);
+  topSpacer.style.display = isHome ? 'none' : 'block';
+  if(isHome){ topTitle.textContent = 'Guía BLS'; }
+  window.scrollTo(0,0);
+  try{ if(window.Telegram && Telegram.WebApp){ if(isHome){ Telegram.WebApp.BackButton.hide(); } else { Telegram.WebApp.BackButton.show(); } } }catch(e){}
+}
+function goHome(){ stack=[{view:'home'}]; currentSection=null; show('home'); }
+function openSection(id){
+  var s = SECTIONS[id]; if(!s) return;
+  currentSection = id;
+  topTitle.textContent = s.title;
+  document.getElementById('sectionIntro').innerHTML = s.intro;
+  var box = document.getElementById('sectionButtons'); box.innerHTML='';
+  s.buttons.forEach(function(b){
+    var btn = document.createElement('button'); btn.className='menu-item';
+    btn.innerHTML = '<span class="mi-text"><span class="mi-title">'+b[0]+'</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+    btn.addEventListener('click', function(){
+      if(b[1].indexOf('SECTION:')===0){ stack.push({view:'section', id:id}); openSection(b[1].slice(8)); }
+      else { stack.push({view:'section', id:id}); openAnswer(b[1]); }
+    });
+    box.appendChild(btn);
+  });
+  show('section');
+}
+function openAnswer(id){
+  var a = ANSWERS[id]; if(!a) return;
+  topTitle.textContent = a.title;
+  document.getElementById('answerTitle').textContent = a.title;
+  document.getElementById('answerBody').innerHTML = a.body;
+  show('answer');
+}
+function goBack(){
+  var prev = stack.pop();
+  if(!prev || prev.view==='home'){ goHome(); return; }
+  if(prev.view==='section'){ var id=prev.id; var s=SECTIONS[id]; currentSection=id; topTitle.textContent=s.title; document.getElementById('sectionIntro').innerHTML=s.intro; var box=document.getElementById('sectionButtons'); box.innerHTML=''; s.buttons.forEach(function(b){ var btn=document.createElement('button'); btn.className='menu-item'; btn.innerHTML='<span class="mi-text"><span class="mi-title">'+b[0]+'</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>'; btn.addEventListener('click', function(){ if(b[1].indexOf('SECTION:')===0){ stack.push({view:'section', id:id}); openSection(b[1].slice(8)); } else { stack.push({view:'section', id:id}); openAnswer(b[1]); } }); box.appendChild(btn); }); show('section'); return; }
+  goHome();
+}
+backBtn.addEventListener('click', goBack);
+document.getElementById('sectionBackBtn').addEventListener('click', goBack);
+document.getElementById('answerBackBtn').addEventListener('click', goBack);
+try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); Telegram.WebApp.BackButton.onClick(goBack); } }catch(e){}
+
+var menuBox = document.getElementById('mainMenuList');
+MENU.forEach(function(m){
+  var btn=document.createElement('button'); btn.className='menu-item';
+  btn.innerHTML='<span class="mi-icon '+m.cls+'">'+m.icon+'</span><span class="mi-text"><span class="mi-title">'+m.title+'</span><div class="mi-sub">'+m.sub+'</div></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+  btn.addEventListener('click', function(){ stack.push({view:'home'}); openSection(m.id); });
+  menuBox.appendChild(btn);
+});
+document.querySelectorAll('[data-open-answer]').forEach(function(el){
+  el.addEventListener('click', function(){ stack.push({view:'home'}); openAnswer(el.getAttribute('data-open-answer')); });
+});
+
+// Buscador
+var searchInput=document.getElementById('searchInput'), searchClear=document.getElementById('searchClear'), searchResults=document.getElementById('searchResults'), homeMenu=document.getElementById('homeMenu');
+function stripTags(html){ var d=document.createElement('div'); d.innerHTML=html; return d.textContent||''; }
+function doSearch(){
+  var q = searchInput.value.trim().toLowerCase();
+  searchClear.classList.toggle('visible', q.length>0);
+  if(q.length<2){ searchResults.innerHTML=''; homeMenu.style.display=''; return; }
+  homeMenu.style.display='none';
+  var hits=[];
+  Object.keys(ANSWERS).forEach(function(id){ var a=ANSWERS[id]; var text=(a.title+' '+stripTags(a.body)).toLowerCase(); if(text.indexOf(q)!==-1) hits.push({id:id, title:a.title, snippet:stripTags(a.body).slice(0,140)}); });
+  Object.keys(SECTIONS).forEach(function(id){ var s=SECTIONS[id]; if(s.title.toLowerCase().indexOf(q)!==-1){ s.buttons.forEach(function(b){ if(b[1].indexOf('SECTION:')!==0 && !hits.some(function(h){return h.id===b[1];})) hits.push({id:b[1], title:b[0], snippet:s.title}); }); } });
+  if(!hits.length){ searchResults.innerHTML='<div class="empty"><strong>Sin resultados</strong>Prueba con otra palabra: contraseña, pasaporte, huellas, calendario…</div>'; return; }
+  var h='<div class="group-label">'+hits.length+' resultado'+(hits.length>1?'s':'')+'</div><div class="group">';
+  hits.forEach(function(hit){ h+='<button class="menu-item" data-hit="'+hit.id+'"><span class="mi-text"><span class="mi-title">'+hit.title+'</span><div class="mi-sub">'+hit.snippet+'…</div></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>'; });
+  h+='</div>';
+  searchResults.innerHTML=h;
+  searchResults.querySelectorAll('[data-hit]').forEach(function(el){ el.addEventListener('click', function(){ stack.push({view:'home'}); openAnswer(el.getAttribute('data-hit')); }); });
+}
+searchInput.addEventListener('input', doSearch);
+searchClear.addEventListener('click', function(){ searchInput.value=''; doSearch(); searchInput.focus(); });
+show('home');
+</script>
+</body>
+</html>
